@@ -14,6 +14,10 @@ config/name="catyaki"
 run/main_scene="uid://dljg156ncj2fi"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
+[autoload]
+
+Global="*uid://bhuo3k663k3hw"
+
 [display]
 
 window/stretch/mode="canvas_items"

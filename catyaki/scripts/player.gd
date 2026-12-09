@@ -4,6 +4,8 @@ extends CharacterBody2D
 const speed = 400
 var is_dead = false
 
+var points_multiplier = 1
+
 func _physics_process(delta: float) -> void:
 	
 	if is_dead:
@@ -33,7 +35,12 @@ func die() :
 	Engine.time_scale= 0.5
 	await get_tree().create_timer(1.5).timeout
 	Engine.time_scale = 1
-	get_tree().reload_current_scene()
+	get_parent().game_over()
 
+func apply_powerup(type):
+	if type == "double":
+		points_multiplier = 2
+		await get_tree().create_timer(5.0).timeout
+		points_multiplier = 1
 
 	

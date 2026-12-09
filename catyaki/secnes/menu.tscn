@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://bt6h7p7ugsxjy"]
+
+[ext_resource type="Script" uid="uid://dditvy7ex61" path="res://scripts/menu.gd" id="1_4k8a4"]
+
+[node name="Menu" type="Control" unique_id=1190235223]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4k8a4")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1576039402]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect" unique_id=178594802]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="ColorRect/VBoxContainer" unique_id=655684766]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "CATYAKI"
+
+[node name="easy-button" type="Button" parent="ColorRect/VBoxContainer" unique_id=382715018]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Easy"
+
+[node name="medium-button" type="Button" parent="ColorRect/VBoxContainer" unique_id=1830977285]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Medium"
+
+[node name="Hard-button" type="Button" parent="ColorRect/VBoxContainer" unique_id=375593468]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Hard"
+
+[connection signal="pressed" from="ColorRect/VBoxContainer/easy-button" to="." method="_on_easybutton_pressed"]
+[connection signal="pressed" from="ColorRect/VBoxContainer/medium-button" to="." method="_on_mediumbutton_pressed"]
+[connection signal="pressed" from="ColorRect/VBoxContainer/Hard-button" to="." method="_on_hardbutton_pressed"]
