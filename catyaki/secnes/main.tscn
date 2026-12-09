@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dljg156ncj2fi"]
+
+[ext_resource type="Script" uid="uid://cfh41tbfqq1o2" path="res://scripts/main.gd" id="1_gnlp2"]
+[ext_resource type="Texture2D" uid="uid://m55qjwxsrb0m" path="res://sprites/background.jpg" id="2_46siy"]
+[ext_resource type="Script" uid="uid://bhgbdrrdlv55q" path="res://scripts/score.gd" id="4_46siy"]
+[ext_resource type="PackedScene" uid="uid://t2ctff55ryau" path="res://secnes/player.tscn" id="4_gnlp2"]
+
+[node name="game" type="Node" unique_id=997631973]
+script = ExtResource("1_gnlp2")
+
+[node name="background" type="Sprite2D" parent="." unique_id=2019549008]
+position = Vector2(577.00006, 310.00003)
+scale = Vector2(1.5597826, 1.3543477)
+texture = ExtResource("2_46siy")
+
+[node name="Timer" type="Timer" parent="." unique_id=915190921]
+autostart = true
+
+[node name="score" type="Label" parent="." unique_id=698448284]
+anchors_preset = -1
+offset_left = 23.0
+offset_top = 19.0
+offset_right = 197.0
+offset_bottom = 100.0
+theme_override_font_sizes/font_size = 48
+script = ExtResource("4_46siy")
+
+[node name="player" parent="." unique_id=1790064788 instance=ExtResource("4_gnlp2")]
+position = Vector2(1095, 431)
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
