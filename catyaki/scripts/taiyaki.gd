@@ -3,6 +3,7 @@ extends Area2D
 var speed = 200
 
 @onready var main_scene= get_parent()
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 func _process(delta: float) -> void:
 	position.y += speed * delta
@@ -12,4 +13,4 @@ func _process(delta: float) -> void:
 
 func _on_body_entered(_body: Node2D) -> void:
 	get_parent().get_node("score").update_score()
-	queue_free()
+	animation_player.play("collect")

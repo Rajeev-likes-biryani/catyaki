@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 
-const speed = 400
+var speed = 400
 var is_dead = false
 
 var points_multiplier = 1
@@ -42,5 +42,13 @@ func apply_powerup(type):
 		points_multiplier = 2
 		await get_tree().create_timer(5.0).timeout
 		points_multiplier = 1
+	elif type == "speed":
+		speed = 600
+		await get_tree().create_timer(5.0).timeout
+		speed = 400
+	elif type == "Large":
+		scale = scale * 2
+		await get_tree().create_timer(5.0).timeout
+		scale = scale / 2
 
 	

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://boulv5ab23ccu"]
+
+[ext_resource type="Script" uid="uid://dj1tby5df3a3i" path="res://scripts/large.gd" id="1_crxhv"]
+[ext_resource type="Texture2D" uid="uid://cc4y3h3wvkn3v" path="res://sprites/big-powerup.png" id="2_0lt7f"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+size = Vector2(73, 31)
+
+[node name="large" type="Area2D" unique_id=430970719]
+script = ExtResource("1_crxhv")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1742869199]
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_0lt7f")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=44289107]
+position = Vector2(0.5, -0.5)
+shape = SubResource("RectangleShape2D_xrivr")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

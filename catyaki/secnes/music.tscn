@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dwj876g5vhcb2"]
+
+[ext_resource type="AudioStream" uid="uid://b0w7qcd0dybcr" path="res://sprites/music/game-music.mp3" id="1_ipe2r"]
+
+[node name="music" type="AudioStreamPlayer2D" unique_id=253696127]
+stream = ExtResource("1_ipe2r")
+autoplay = true
+bus = &"Background-music"

@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://dljg156ncj2fi"]
+
+[ext_resource type="Script" uid="uid://cfh41tbfqq1o2" path="res://scripts/main.gd" id="1_gnlp2"]
+[ext_resource type="Texture2D" uid="uid://m55qjwxsrb0m" path="res://sprites/background.jpg" id="2_46siy"]
+[ext_resource type="Script" uid="uid://bhgbdrrdlv55q" path="res://scripts/score.gd" id="4_46siy"]
+[ext_resource type="PackedScene" uid="uid://t2ctff55ryau" path="res://secnes/player.tscn" id="4_gnlp2"]
+
+[node name="game" type="Node" unique_id=997631973]
+script = ExtResource("1_gnlp2")
+
+[node name="game-over" type="CanvasLayer" parent="." unique_id=1954753637]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="game-over" unique_id=1445381626]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5882353)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="game-over/ColorRect" unique_id=333958566]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="game-over/ColorRect/VBoxContainer" unique_id=327404757]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Score:0"
+
+[node name="Button" type="Button" parent="game-over/ColorRect/VBoxContainer" unique_id=1859410542]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Restart "
+
+[node name="Menu-button" type="Button" parent="game-over/ColorRect/VBoxContainer" unique_id=1985669670]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Menu"
+
+[node name="background" type="Sprite2D" parent="." unique_id=2019549008]
+position = Vector2(577.00006, 310.00003)
+scale = Vector2(1.5597826, 1.3543477)
+texture = ExtResource("2_46siy")
+
+[node name="score" type="Label" parent="." unique_id=698448284]
+anchors_preset = -1
+offset_left = 23.0
+offset_top = 19.0
+offset_right = 197.0
+offset_bottom = 100.0
+theme_override_font_sizes/font_size = 48
+script = ExtResource("4_46siy")
+
+[node name="player" parent="." unique_id=1790064788 instance=ExtResource("4_gnlp2")]
+position = Vector2(1095, 431)
+
+[node name="timers" type="Node" parent="." unique_id=590800404]
+
+[node name="bad-taiyaki-timer" type="Timer" parent="timers" unique_id=1595968572]
+wait_time = 1.5
+autostart = true
+
+[node name="Fireball-timer" type="Timer" parent="timers" unique_id=1286351453]
+wait_time = 2.5
+autostart = true
+
+[node name="Timer" type="Timer" parent="timers" unique_id=915190921]
+autostart = true
+
+[node name="Star-timer" type="Timer" parent="timers" unique_id=966475792]
+wait_time = 10.5
+autostart = true
+
+[node name="speed-timer" type="Timer" parent="timers" unique_id=1954617941]
+wait_time = 9.5
+autostart = true
+
+[node name="Large-timer" type="Timer" parent="timers" unique_id=1902744352]
+wait_time = 10.0
+autostart = true
+
+[node name="difficulty-timer" type="Timer" parent="timers" unique_id=732012871]
+wait_time = 15.0
+
+[connection signal="pressed" from="game-over/ColorRect/VBoxContainer/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="game-over/ColorRect/VBoxContainer/Menu-button" to="." method="_on_menubutton_pressed"]
+[connection signal="timeout" from="timers/bad-taiyaki-timer" to="." method="_on_badtaiyakitimer_timeout"]
+[connection signal="timeout" from="timers/Fireball-timer" to="." method="_on_fireballtimer_timeout"]
+[connection signal="timeout" from="timers/Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="timers/Star-timer" to="." method="_on_startimer_timeout"]
+[connection signal="timeout" from="timers/speed-timer" to="." method="_on_speedtimer_timeout"]
+[connection signal="timeout" from="timers/Large-timer" to="." method="_on_largetimer_timeout"]
+[connection signal="timeout" from="timers/difficulty-timer" to="." method="_on_difficultytimer_timeout"]

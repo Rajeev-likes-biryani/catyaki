@@ -11,12 +11,17 @@ config_version=5
 [application]
 
 config/name="catyaki"
-run/main_scene="uid://dljg156ncj2fi"
+run/main_scene="uid://dp8ftsxt3r7tn"
 config/features=PackedStringArray("4.7", "Forward Plus")
+
+[audio]
+
+buses/default_bus_layout="uid://cbball4sedqmy"
 
 [autoload]
 
 Global="*uid://bhuo3k663k3hw"
+Music="*uid://dwj876g5vhcb2"
 
 [display]
 

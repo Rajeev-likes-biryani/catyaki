@@ -1,10 +1,109 @@
 [gd_scene format=3 uid="uid://cgr0grn8w47n3"]
 
 [ext_resource type="Script" uid="uid://dnnbd8udwgvbf" path="res://scripts/taiyaki.gd" id="1_b8v4c"]
-[ext_resource type="Texture2D" uid="uid://0md4ylyu85tl" path="res://sprites/taiyaki.png" id="1_ke2no"]
+[ext_resource type="Texture2D" uid="uid://dtxhk7ihh0qrw" path="res://sprites/taiyaki.png" id="1_ke2no"]
+[ext_resource type="AudioStream" uid="uid://d2fj5akr453an" path="res://sprites/music/taiyaki.wav" id="3_60i0j"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xrivr"]
 radius = 18.027756
+
+[sub_resource type="Animation" id="Animation_dnnxw"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("pickupsound:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_dgf5s"]
+resource_name = "collect"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("pickupsound:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_unsgq"]
+_data = {
+&"RESET": SubResource("Animation_dnnxw"),
+&"collect": SubResource("Animation_dgf5s")
+}
 
 [node name="Taiyaki" type="Area2D" unique_id=1369209930]
 script = ExtResource("1_b8v4c")
@@ -17,5 +116,12 @@ texture = ExtResource("1_ke2no")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1157452242]
 position = Vector2(-1, -3)
 shape = SubResource("CircleShape2D_xrivr")
+
+[node name="pickupsound" type="AudioStreamPlayer2D" parent="." unique_id=841809877]
+stream = ExtResource("3_60i0j")
+bus = &"sound-effects"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=761450125]
+libraries/ = SubResource("AnimationLibrary_unsgq")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

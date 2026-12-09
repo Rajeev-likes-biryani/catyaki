@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://n7bxjm3ndb7"]
+
+[ext_resource type="Script" uid="uid://cx1a3mh5chm0k" path="res://scripts/speed.gd" id="1_a8w5i"]
+[ext_resource type="Texture2D" uid="uid://bjdbaofe2lq81" path="res://sprites/speed-powerup.png" id="1_ebm42"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+size = Vector2(40.5, 48)
+
+[node name="speed" type="Area2D" unique_id=1225491685]
+script = ExtResource("1_a8w5i")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=475442690]
+position = Vector2(-14, 10)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_ebm42")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1694817164]
+position = Vector2(-12.75, 11)
+shape = SubResource("RectangleShape2D_xrivr")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

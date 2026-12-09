@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://m55qjwxsrb0m" path="res://sprites/background.jpg" id="2_46siy"]
 [ext_resource type="Script" uid="uid://bhgbdrrdlv55q" path="res://scripts/score.gd" id="4_46siy"]
 [ext_resource type="PackedScene" uid="uid://t2ctff55ryau" path="res://secnes/player.tscn" id="4_gnlp2"]
+[ext_resource type="PackedScene" uid="uid://dwj876g5vhcb2" path="res://secnes/music.tscn" id="5_v7ec1"]
 
 [node name="game" type="Node" unique_id=997631973]
 script = ExtResource("1_gnlp2")
@@ -80,8 +81,31 @@ autostart = true
 autostart = true
 
 [node name="Star-timer" type="Timer" parent="timers" unique_id=966475792]
-wait_time = 5.0
+wait_time = 10.5
 autostart = true
+
+[node name="speed-timer" type="Timer" parent="timers" unique_id=1954617941]
+wait_time = 9.5
+autostart = true
+
+[node name="Large-timer" type="Timer" parent="timers" unique_id=1902744352]
+wait_time = 10.0
+autostart = true
+
+[node name="difficulty-timer" type="Timer" parent="timers" unique_id=732012871]
+wait_time = 15.0
+autostart = true
+
+[node name="game-timer" type="Timer" parent="timers" unique_id=1277600531]
+
+[node name="Time-label" type="Label" parent="." unique_id=679238520]
+offset_left = 913.0
+offset_top = -2.0
+offset_right = 953.0
+offset_bottom = 65.0
+theme_override_font_sizes/font_size = 48
+
+[node name="music" parent="." unique_id=253696127 instance=ExtResource("5_v7ec1")]
 
 [connection signal="pressed" from="game-over/ColorRect/VBoxContainer/Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="game-over/ColorRect/VBoxContainer/Menu-button" to="." method="_on_menubutton_pressed"]
@@ -89,3 +113,7 @@ autostart = true
 [connection signal="timeout" from="timers/Fireball-timer" to="." method="_on_fireballtimer_timeout"]
 [connection signal="timeout" from="timers/Timer" to="." method="_on_timer_timeout"]
 [connection signal="timeout" from="timers/Star-timer" to="." method="_on_startimer_timeout"]
+[connection signal="timeout" from="timers/speed-timer" to="." method="_on_speedtimer_timeout"]
+[connection signal="timeout" from="timers/Large-timer" to="." method="_on_largetimer_timeout"]
+[connection signal="timeout" from="timers/difficulty-timer" to="." method="_on_difficultytimer_timeout"]
+[connection signal="timeout" from="timers/game-timer" to="." method="_on_gametimer_timeout"]

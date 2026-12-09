@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://dp8ftsxt3r7tn"]
+
+[ext_resource type="Script" uid="uid://biib1c2t81w4c" path="res://scripts/mode_menu.gd" id="1_7wjp0"]
+
+[node name="Mode-menu" type="Control" unique_id=269793379]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7wjp0")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=550701100]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5882353)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect" unique_id=1880140446]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="ColorRect/VBoxContainer" unique_id=2098728875]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Mode"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="endless" type="Button" parent="ColorRect/VBoxContainer" unique_id=731847889]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Never ending untill the player die"
+
+[node name="Timer" type="Button" parent="ColorRect/VBoxContainer" unique_id=1367173445]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Collect as much you can in 30 secounds"
+
+[connection signal="pressed" from="ColorRect/VBoxContainer/endless" to="." method="_on_endless_pressed"]
+[connection signal="pressed" from="ColorRect/VBoxContainer/Timer" to="." method="_on_timer_pressed"]
