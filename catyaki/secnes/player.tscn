@@ -71,7 +71,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_vpquu")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"die",
 "speed": 5.0
 }, {
@@ -121,15 +121,15 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
 size = Vector2(25, 40)
 
-[node name="player" type="CharacterBody2D" unique_id=1790064788]
+[node name="player" type="CharacterBody2D" unique_id=1790064788 groups=["player"]]
 scale = Vector2(2, 2)
 script = ExtResource("1_rkass")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1237133415]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1237133415 groups=["player"]]
 sprite_frames = SubResource("SpriteFrames_xrivr")
-animation = &"idle"
+animation = &"die"
 autoplay = "idle"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1767667866]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1767667866 groups=["player"]]
 position = Vector2(-0.5, 3)
 shape = SubResource("RectangleShape2D_xrivr")

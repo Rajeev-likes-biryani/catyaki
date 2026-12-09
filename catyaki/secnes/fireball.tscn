@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://biil027msigil"]
+
+[ext_resource type="Texture2D" uid="uid://d4a48qbvaoipw" path="res://sprites/Creation-Sheet.png" id="1_7p5vv"]
+[ext_resource type="Script" uid="uid://dvtmwou7pow2n" path="res://scripts/fireball.gd" id="1_bysp4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bysp4"]
+atlas = ExtResource("1_7p5vv")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jih30"]
+atlas = ExtResource("1_7p5vv")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f6tus"]
+atlas = ExtResource("1_7p5vv")
+region = Rect2(576, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_icpmg"]
+atlas = ExtResource("1_7p5vv")
+region = Rect2(640, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uw4v6"]
+atlas = ExtResource("1_7p5vv")
+region = Rect2(704, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kbxov"]
+atlas = ExtResource("1_7p5vv")
+region = Rect2(768, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p568s"]
+atlas = ExtResource("1_7p5vv")
+region = Rect2(832, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xrivr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bysp4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jih30")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f6tus")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_icpmg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uw4v6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kbxov")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p568s")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_uw5fs"]
+radius = 5.0
+
+[node name="fireball" type="Area2D" unique_id=2094651925 groups=["player"]]
+scale = Vector2(2.5, 2.5)
+script = ExtResource("1_bysp4")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=892840733]
+sprite_frames = SubResource("SpriteFrames_xrivr")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1285793224]
+position = Vector2(0, -1)
+shape = SubResource("CircleShape2D_uw5fs")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

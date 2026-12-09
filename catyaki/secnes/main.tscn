@@ -28,4 +28,8 @@ script = ExtResource("4_46siy")
 [node name="player" parent="." unique_id=1790064788 instance=ExtResource("4_gnlp2")]
 position = Vector2(1095, 431)
 
+[node name="Fireball-timer" type="Timer" parent="." unique_id=1286351453]
+autostart = true
+
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="Fireball-timer" to="." method="_on_fireballtimer_timeout"]
