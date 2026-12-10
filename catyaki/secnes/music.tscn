@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dwj876g5vhcb2"]
 
-[ext_resource type="AudioStream" uid="uid://b0w7qcd0dybcr" path="res://sprites/music/game-music.mp3" id="1_ipe2r"]
+[ext_resource type="AudioStream" uid="uid://b1yw6innaj23k" path="res://sprites/music/game-music (2).mp3" id="1_ipe2r"]
 
-[node name="music" type="AudioStreamPlayer2D" unique_id=253696127]
+[node name="Music" type="AudioStreamPlayer2D" unique_id=48400126]
+scale = Vector2(0.78645825, 0.61296296)
 stream = ExtResource("1_ipe2r")
-autoplay = true
 bus = &"Background-music"

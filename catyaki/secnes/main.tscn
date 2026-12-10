@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dljg156ncj2fi"]
 
 [ext_resource type="Script" uid="uid://cfh41tbfqq1o2" path="res://scripts/main.gd" id="1_gnlp2"]
-[ext_resource type="Texture2D" uid="uid://rxdt8ptw7mt1" path="res://sprites/background.png" id="2_v7ec1"]
+[ext_resource type="Texture2D" uid="uid://cm0vii4g1yu4i" path="res://sprites/Background_01.png" id="2_v7ec1"]
 [ext_resource type="Script" uid="uid://bhgbdrrdlv55q" path="res://scripts/score.gd" id="4_46siy"]
 [ext_resource type="PackedScene" uid="uid://t2ctff55ryau" path="res://secnes/player.tscn" id="4_gnlp2"]
 [ext_resource type="PackedScene" uid="uid://dwj876g5vhcb2" path="res://secnes/music.tscn" id="5_v7ec1"]
@@ -9,9 +9,9 @@
 [node name="game" type="Node" unique_id=997631973]
 script = ExtResource("1_gnlp2")
 
-[node name="Background" type="Sprite2D" parent="." unique_id=544742785]
-position = Vector2(577, 305)
-scale = Vector2(0.6010417, 0.5981482)
+[node name="Background01" type="Sprite2D" parent="." unique_id=102380499]
+position = Vector2(759, 306.99997)
+scale = Vector2(0.78645825, 0.61296296)
 texture = ExtResource("2_v7ec1")
 
 [node name="game-over" type="CanvasLayer" parent="." unique_id=1954753637]
@@ -105,7 +105,10 @@ offset_right = 953.0
 offset_bottom = 65.0
 theme_override_font_sizes/font_size = 48
 
-[node name="music" parent="." unique_id=253696127 instance=ExtResource("5_v7ec1")]
+[node name="Music" parent="." unique_id=48400126 instance=ExtResource("5_v7ec1")]
+position = Vector2(759, 306.99997)
+volume_db = -6.46
+autoplay = true
 
 [connection signal="pressed" from="game-over/ColorRect/VBoxContainer/Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="game-over/ColorRect/VBoxContainer/Menu-button" to="." method="_on_menubutton_pressed"]

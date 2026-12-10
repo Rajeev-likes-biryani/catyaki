@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b1yw6innaj23k"
+path="res://.godot/imported/game-music (2).mp3-01e24c943f0e29865f65b575b9783e49.mp3str"
+
+[deps]
+
+source_file="res://sprites/music/game-music (2).mp3"
+dest_files=["res://.godot/imported/game-music (2).mp3-01e24c943f0e29865f65b575b9783e49.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
