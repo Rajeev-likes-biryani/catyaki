@@ -1,6 +1,8 @@
 # Catyaki
  
 A fast, simple 2D catching game where you play as batman who is forced to save the city but meant to catch taiyaki. Taiyaki are falling from the sky: catch as many as you can, but watch out for burnt ones, and whatever you do, don't get hit by a fireball.
+![Catching taiyaki while dodging fireballs](catyaki/screenshots/gameplay.png)
+
 
 ## How to play
  
@@ -21,6 +23,9 @@ Pick a mode, then a difficulty, from the start menu.
  
 - **Endless:** keep going until you get hit by a fireball. The game slowly gets harder the longer you survive, with faster fireballs that spawn more often.
 - **Time Attack:** collect as many taiyaki as you can in 30 seconds.
+
+![Catching taiyaki while dodging fireballs](catyaki/screenshots/mode-menu.png)
+![Catching taiyaki while dodging fireballs](catyaki/screenshots/difficulty-menu.png)
 
 ## Controls
  
